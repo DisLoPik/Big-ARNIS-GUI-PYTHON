@@ -27,7 +27,7 @@ except ImportError:
     LAND_MASK_AVAILABLE = False
 
 
-# ================= GENERATOR LOGIC =================
+# GENERATOR LOGIC
 
 
 class ArnisGenerator:
@@ -357,9 +357,9 @@ class ArnisGenerator:
                     self.set_progress(finished, total)
 
             if self.is_cancelled:
-                self.log("\n========== CANCELLED ==========")
+                self.log("\n CANCELLED")
             else:
-                self.log("\n========== FINISHED ==========")
+                self.log("\n FINISHED")
                 
             self.log(f"Done: {completed} | Skipped: {skipped} | Failed: {failed}")
             self.set_progress(1, 1) # Force 100% at end
@@ -370,7 +370,7 @@ class ArnisGenerator:
             self.log("Worker thread closed.")
 
 
-# ================= GUI APPLICATION =================
+# GUI APPLICATION
 
 ctk.set_appearance_mode("Dark")
 ctk.set_default_color_theme("blue")
@@ -396,7 +396,7 @@ class ArnisApp(ctk.CTk):
         self.grid_rowconfigure(0, weight=1)
         self.grid_rowconfigure(1, weight=0)
 
-        # ====== MAIN SCROLLABLE SETTINGS AREA ======
+        # MAIN SCROLLABLE SETTINGS AREA 
         self.scroll_frame = ctk.CTkScrollableFrame(self)
         self.scroll_frame.grid(row=0, column=0, sticky="nsew", padx=10, pady=10)
         self.scroll_frame.grid_columnconfigure(1, weight=1)
@@ -451,7 +451,7 @@ class ArnisApp(ctk.CTk):
             self.inputs[key] = var
             row_idx += 1
 
-        # --- SECTION: Paths ---
+        # SECTION: Paths
         add_header("File & Folder Paths")
         add_file_row("Arnis EXE:", "ARNIS_EXE", r"C:\Path\To\arnis.exe")
         add_file_row("Work Folder:", "WORK_FOLDER", r"C:\Path\To\Work", is_dir=True)
@@ -460,7 +460,7 @@ class ArnisApp(ctk.CTk):
         add_file_row("Log File (CSV):", "LOG_FILE", r"C:\Path\To\progress.csv", is_save=True)
         add_file_row("Ocean Cache (CSV):", "OCEAN_CACHE_FILE", r"C:\Path\To\ocean_cache.csv", is_save=True)
 
-        # --- SECTION: Coordinates & Scale ---
+        # SECTION: Coordinates & Scale
         add_header("Coordinates & Scale")
         add_numeric_row("West (-180 to 180):", "WEST", -170)
         add_numeric_row("East (-180 to 180):", "EAST", -50)
@@ -470,7 +470,7 @@ class ArnisApp(ctk.CTk):
         add_numeric_row("Step Latitude:", "STEP_LAT", 1.0)
         add_numeric_row("Scale:", "SCALE", 0.015)
 
-        # --- SECTION: Performance & Ocean ---
+        # SECTION: Performance & Ocean
         add_header("Performance & Generation")
         add_numeric_row("Parallel Workers:", "PARALLEL_WORKERS", 2)
         add_numeric_row("Avg Tile Time (sec):", "AVG_TILE_TIME_SEC", 120)
@@ -479,13 +479,13 @@ class ArnisApp(ctk.CTk):
         add_numeric_row("Ocean Threshold (0.0 - 1.0):", "OCEAN_THRESHOLD", 0.60)
         add_numeric_row("Ocean Sample Grid:", "OCEAN_SAMPLE_GRID", 7)
 
-        # --- SECTION: Experimental ---
+        # SECTION: Experimental
         add_header("Experimental Features")
         add_bool_row("Auto Merge MCA (Can cause errors!)", "AUTO_MERGE_MCA", False)
         add_bool_row("Delete Temp After Merge", "DELETE_TEMP_AFTER_MERGE", False)
 
 
-        # ====== BOTTOM LOG / PROGRESS AREA ======
+        # BOTTOM LOG / PROGRESS AREA
         self.bottom_frame = ctk.CTkFrame(self)
         self.bottom_frame.grid(row=1, column=0, sticky="nsew", padx=10, pady=(0,10))
         self.bottom_frame.grid_columnconfigure(0, weight=1)
